@@ -1,0 +1,180 @@
+.section {
+  --paper: #f5f1e8;
+  --ink: #0d1b2a;
+  --gold: #c6a664;
+  position: relative;
+  overflow: clip;
+  padding: 180px max(32px, calc((100vw - 1400px) / 2));
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(13, 27, 42, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 27, 42, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.section::before {
+  position: absolute;
+  inset: 0 auto 0 35%;
+  width: 1px;
+  content: '';
+  background: rgba(13, 27, 42, 0.055);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(320px, 35fr) minmax(0, 65fr);
+  gap: clamp(70px, 8vw, 132px);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.topRule,
+.bottomNote {
+  position: absolute;
+  right: max(32px, calc((100vw - 1400px) / 2));
+  left: max(32px, calc((100vw - 1400px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: rgba(13, 27, 42, 0.43);
+  font: 600 0.48rem/1 'Courier New', monospace;
+  letter-spacing: 0.18em;
+}
+
+.topRule { top: 75px; }
+.topRule i { flex: 1; height: 1px; background: rgba(198, 166, 100, 0.5); }
+
+.bottomNote {
+  bottom: 67px;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(13, 27, 42, 0.14);
+}
+
+.intro {
+  position: sticky;
+  top: 135px;
+  align-self: start;
+  min-height: 650px;
+}
+
+.label {
+  color: #967a42;
+  font: 700 0.62rem/1.2 'Courier New', monospace;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  max-width: 520px;
+  margin: 28px 0 0;
+  font: 400 clamp(3.1rem, 4.9vw, 5.65rem)/0.91 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.06em;
+}
+
+.intro h2 em { color: var(--gold); font-weight: 400; }
+
+.divider {
+  display: block;
+  width: 78px;
+  height: 1px;
+  margin: 38px 0 28px;
+  background: var(--gold);
+}
+
+.intro > p {
+  max-width: 390px;
+  margin: 0;
+  color: #666;
+  font-size: 0.78rem;
+  line-height: 1.9;
+}
+
+.blueprint {
+  position: relative;
+  width: min(100%, 390px);
+  height: 175px;
+  margin-top: 58px;
+  border-block: 1px solid rgba(13, 27, 42, 0.16);
+}
+
+.number {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  color: rgba(13, 27, 42, 0.09);
+  font: 400 9rem/0.85 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.09em;
+}
+
+.vertical,
+.horizontal { position: absolute; display: block; background: rgba(198, 166, 100, 0.65); }
+.vertical { top: 0; right: 74px; width: 1px; height: 100%; }
+.horizontal { top: 43px; right: 0; width: 145px; height: 1px; }
+
+.measure {
+  position: absolute;
+  top: 58px;
+  right: 0;
+  color: rgba(13, 27, 42, 0.46);
+  font: 600 0.46rem/1.65 'Courier New', monospace;
+  letter-spacing: 0.16em;
+  text-align: right;
+}
+
+.cross {
+  position: absolute;
+  top: 36px;
+  right: 67px;
+  width: 15px;
+  height: 15px;
+}
+.cross::before,
+.cross::after { position: absolute; content: ''; background: var(--gold); }
+.cross::before { top: 7px; width: 15px; height: 1px; }
+.cross::after { left: 7px; width: 1px; height: 15px; }
+
+.timeline { position: relative; min-width: 0; }
+.timelineTrack {
+  position: absolute;
+  top: 4px;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(198, 166, 100, 0.12));
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timelineTrack {
+    animation: drawTimeline linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 85%;
+  }
+  @keyframes drawTimeline { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+@media (max-width: 980px) {
+  .section::before { display: none; }
+  .inner { grid-template-columns: 1fr; gap: 100px; }
+  .intro { position: relative; top: auto; min-height: 0; }
+  .intro h2 { max-width: 700px; }
+  .intro > p { max-width: 540px; }
+  .blueprint { position: absolute; right: 0; bottom: 0; width: 240px; margin: 0; }
+}
+
+@media (max-width: 700px) {
+  .section { padding: 120px 24px; }
+  .topRule { top: 45px; right: 24px; left: 24px; }
+  .bottomNote { right: 24px; bottom: 42px; left: 24px; gap: 20px; }
+  .inner { gap: 80px; }
+  .intro h2 { font-size: clamp(3rem, 14vw, 4.5rem); }
+  .blueprint { position: relative; width: 100%; height: 130px; margin-top: 48px; }
+  .number { font-size: 7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timelineTrack { transform: none; animation: none; }
+}
