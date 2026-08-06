@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import portrait from '../../assets/img/architect-portrait.png'
+import portrait from '../../assets/img/portrait-amjad.png'
 import styles from './about.module.css'
 
 function About() {

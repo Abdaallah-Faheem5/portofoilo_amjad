@@ -5,52 +5,74 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-nav);
+  width: 100%;
   color: var(--navy);
   background: transparent;
   transition:
-    background-color 300ms ease,
-    box-shadow 300ms ease;
+    color 320ms ease,
+    background-color 320ms ease,
+    box-shadow 320ms ease,
+    backdrop-filter 320ms ease;
 }
 
 .header::after {
   position: absolute;
-  inset-inline-end: 0;
+  inset-inline: 0;
   bottom: 0;
-  inset-inline-start: 0;
   height: 1px;
   background: var(--gold);
   content: '';
+  opacity: 0.92;
 }
 
 .scrolled,
 .menuOpen {
-  background: color-mix(in srgb, var(--color-bg) 97%, transparent);
-  box-shadow: 0 var(--space-2) var(--space-5) color-mix(in srgb, var(--color-primary) 8%, transparent);
-  backdrop-filter: blur(10px);
+  background: rgba(245, 241, 232, 0.95);
+  box-shadow: 0 0.75rem 2.5rem rgba(13, 27, 42, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+:global(html[data-theme='dark']) .scrolled,
+:global(html[data-theme='dark']) .menuOpen {
+  background: rgba(8, 19, 31, 0.95);
+  box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.24);
 }
 
 .navbar {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) auto minmax(13rem, 1fr);
   align-items: center;
-  justify-content: space-between;
-  width: min(calc(100% - 4rem), 1480px);
-  min-height: 92px;
+  width: min(calc(100% - 4rem), 92.5rem);
+  min-height: 5.75rem;
   margin-inline: auto;
 }
 
 .brand {
+  grid-column: 1;
   display: inline-flex;
-  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
   align-items: center;
+  justify-self: start;
   color: inherit;
   text-decoration: none;
+  transform-origin: center;
+  transition: transform 320ms var(--ease-premium), color 320ms ease;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: var(--gold);
+  transform: scale(1.025);
 }
 
 .monogram {
   display: block;
-  width: 41px;
-  height: 35px;
+  flex: 0 0 auto;
+  width: 2.5625rem;
+  height: 2.1875rem;
 }
 
 .monogram svg {
@@ -63,7 +85,7 @@
 }
 
 .markPrimary {
-  stroke: var(--navy);
+  stroke: currentColor;
   stroke-width: 2.15;
 }
 
@@ -73,33 +95,115 @@
 }
 
 .divider {
+  flex: 0 0 1px;
   width: 1px;
-  height: 30px;
+  height: 1.875rem;
   margin-inline: 1rem;
   background: color-mix(in srgb, var(--navy) 30%, transparent);
 }
 
 .brandName {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.82rem;
-  font-weight: 400;
-  letter-spacing: 0.22em;
+  overflow: hidden;
+  font: 400 0.78rem/1.2 var(--font-serif);
+  letter-spacing: 0.19em;
+  text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.navigation,
-.links,
-.links a {
-  display: flex;
-  align-items: center;
-}
-
 .navigation {
-  gap: clamp(1.6rem, 3vw, 3.8rem);
+  display: contents;
 }
 
-.utility { display: flex; gap: var(--space-2); align-items: center; }
+.links {
+  grid-column: 2;
+  display: flex;
+  gap: clamp(0.9rem, 1.5vw, 1.75rem);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.links a {
+  position: relative;
+  display: inline-flex;
+  gap: 0.42rem;
+  align-items: center;
+  padding-block: 0.8rem;
+  color: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.105em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 260ms ease;
+}
+
+.links a::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.35rem;
+  height: 1px;
+  background: var(--gold);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms var(--ease-premium);
+}
+
+.links a:hover,
+.links a:focus-visible,
+.activeLink {
+  color: var(--color-accent-strong);
+}
+
+.links a:hover::after,
+.links a:focus-visible::after,
+.activeLink::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+:global(html[dir='rtl']) .links a::after {
+  transform-origin: left;
+}
+
+:global(html[dir='rtl']) .links a:hover::after,
+:global(html[dir='rtl']) .links a:focus-visible::after,
+:global(html[dir='rtl']) .activeLink::after {
+  transform-origin: right;
+}
+
+.linkNumber {
+  color: var(--gold);
+  font: 400 0.6rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.linkDash {
+  width: 0.75rem;
+  height: 1px;
+  background: var(--gold);
+  transition: width 300ms var(--ease-premium);
+}
+
+.links a:hover .linkDash,
+.links a:focus-visible .linkDash,
+.activeLink .linkDash {
+  width: 1.25rem;
+}
+
+.utility {
+  grid-column: 3;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-self: end;
+  white-space: nowrap;
+}
 
 .iconToggle,
 .languageToggle {
@@ -112,13 +216,22 @@
   cursor: pointer;
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--navy) 18%, transparent);
-  transition: color var(--duration-base) ease, border-color var(--duration-base) ease, transform var(--duration-base) ease;
+  transition:
+    color 260ms ease,
+    border-color 260ms ease,
+    background-color 260ms ease,
+    transform 260ms var(--ease-premium);
 }
 
 .iconToggle:hover,
 .iconToggle:focus-visible,
 .languageToggle:hover,
-.languageToggle:focus-visible { color: var(--gold); border-color: var(--gold); }
+.languageToggle:focus-visible {
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
 
 .themeIcon {
   width: 1rem;
@@ -127,10 +240,13 @@
   stroke: currentColor;
   stroke-linecap: square;
   stroke-width: 1.4;
-  transition: transform var(--duration-slow) var(--ease-premium);
+  transition: transform 500ms var(--ease-premium);
 }
 
-.iconToggle:hover .themeIcon { transform: rotate(24deg); }
+.iconToggle:hover .themeIcon,
+.iconToggle:focus-visible .themeIcon {
+  transform: rotate(32deg);
+}
 
 .languageToggle {
   gap: 0.3rem;
@@ -139,206 +255,199 @@
   letter-spacing: 0.08em;
 }
 
-.languageToggle i { width: 1px; height: 0.75rem; background: currentColor; opacity: 0.35; }
-.languageToggle span { opacity: 0.4; }
-.languageToggle .activeLanguage { color: var(--gold); opacity: 1; }
-
-.links {
-  gap: clamp(1.15rem, 2.25vw, 2.8rem);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.languageToggle i {
+  width: 1px;
+  height: 0.75rem;
+  background: currentColor;
+  opacity: 0.35;
 }
 
-.links a {
-  position: relative;
-  gap: 0.5rem;
-  padding-block: 0.7rem;
-  color: inherit;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-decoration: none;
-  text-transform: uppercase;
+.languageToggle span {
+  opacity: 0.4;
+  transition: color 260ms ease, opacity 260ms ease;
 }
 
-.links a::after {
-  position: absolute;
-  inset-inline-end: 0;
-  bottom: 0.3rem;
-  inset-inline-start: 0;
-  height: 1px;
-  background: var(--gold);
-  content: '';
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 300ms ease;
-}
-
-.links a:hover::after,
-.links a:focus-visible::after,
-.activeLink::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.linkNumber {
+.languageToggle .activeLanguage {
   color: var(--gold);
-  font-family: 'Courier New', monospace;
-  font-size: 0.64rem;
-  letter-spacing: 0.04em;
-}
-
-.linkDash {
-  width: 12px;
-  height: 1px;
-  background: var(--gold);
-  transition: width 300ms ease;
-}
-
-.links a:hover .linkDash,
-.links a:focus-visible .linkDash,
-.activeLink .linkDash {
-  width: 20px;
-}
-
-.activeLink > span:last-child {
-  color: var(--gold);
+  opacity: 1;
 }
 
 .cvLink {
   display: inline-flex;
+  gap: 0.75rem;
+  min-height: 2.5rem;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.9rem 1.15rem;
+  justify-content: center;
+  padding: 0.75rem 0.95rem;
+  overflow: hidden;
   color: var(--navy);
   background: transparent;
   border: 1px solid var(--gold);
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
   transition:
     color 300ms ease,
-    background-color 300ms ease;
+    background-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms var(--ease-premium);
 }
 
 .cvLink svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   fill: none;
   stroke: currentColor;
   stroke-linecap: square;
   stroke-width: 1.2;
+  transition: transform 300ms var(--ease-premium);
 }
 
 .cvLink:hover,
 .cvLink:focus-visible {
-  color: var(--navy);
+  color: #0d1b2a;
   background: var(--gold);
+  box-shadow: 0 0.65rem 1.5rem color-mix(in srgb, var(--gold) 20%, transparent);
+  transform: translateY(-2px);
 }
 
-.menuButton {
+.cvLink:hover svg,
+.cvLink:focus-visible svg {
+  transform: translateY(2px);
+}
+
+.menuButton,
+.mobileFooter {
   display: none;
 }
 
-.menuNote {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 62rem) and (prefers-reduced-motion: no-preference) {
   .brand,
   .links li,
-  .cvLink {
+  .utility {
     opacity: 0;
-    animation: draftIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation: draft-in 650ms var(--ease-premium) forwards;
   }
 
-  .links li:nth-child(1) { animation-delay: 100ms; }
-  .links li:nth-child(2) { animation-delay: 160ms; }
-  .links li:nth-child(3) { animation-delay: 220ms; }
-  .links li:nth-child(4) { animation-delay: 280ms; }
-  .cvLink { animation-delay: 340ms; }
+  .links li:nth-child(1) { animation-delay: 80ms; }
+  .links li:nth-child(2) { animation-delay: 130ms; }
+  .links li:nth-child(3) { animation-delay: 180ms; }
+  .links li:nth-child(4) { animation-delay: 230ms; }
+  .links li:nth-child(5) { animation-delay: 280ms; }
+  .utility { animation-delay: 330ms; }
 
-  @keyframes draftIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  @keyframes draft-in {
+    from { opacity: 0; transform: translateY(-0.625rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
-@media (max-width: 1080px) {
+@media (min-width: 62rem) and (max-width: 74.9375rem) {
   .navbar {
-    width: min(calc(100% - 2.5rem), 1480px);
+    grid-template-columns: minmax(11.5rem, 1fr) auto minmax(11.5rem, 1fr);
+    width: calc(100% - 2rem);
+    min-height: 5.25rem;
   }
 
   .brandName {
-    font-size: 0.74rem;
-    letter-spacing: 0.17em;
+    max-width: 8.75rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
   }
 
-  .navigation,
+  .divider {
+    margin-inline: 0.7rem;
+  }
+
   .links {
-    gap: 1.15rem;
+    gap: 0.72rem;
+  }
+
+  .links a {
+    gap: 0.3rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.075em;
   }
 
   .linkDash {
     display: none;
   }
 
-  .cvLink span { display: none; }
+  .utility {
+    gap: 0.35rem;
+  }
+
+  .cvLink {
+    gap: 0.45rem;
+    padding-inline: 0.65rem;
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+  }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 61.9375rem) {
   .navbar {
-    min-height: 76px;
+    display: flex;
+    width: min(calc(100% - 2.5rem), 92.5rem);
+    min-height: 4.75rem;
+    justify-content: space-between;
+  }
+
+  .brand {
+    position: relative;
+    z-index: 3;
   }
 
   .menuButton {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: block;
-    width: 44px;
-    height: 44px;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     color: var(--navy);
+    cursor: pointer;
     background: transparent;
     border: 0;
-    cursor: pointer;
   }
 
   .menuButton span {
     position: absolute;
-    inset-inline-end: 5px;
+    inset-inline-end: 0.35rem;
     display: block;
     height: 1px;
     background: currentColor;
+    transform-origin: center;
     transition:
-      width 300ms ease,
-      transform 300ms ease;
+      top 340ms var(--ease-premium),
+      width 340ms var(--ease-premium),
+      transform 340ms var(--ease-premium),
+      background-color 260ms ease;
   }
 
   .menuButton span:first-child {
-    top: 16px;
-    width: 28px;
+    top: 1rem;
+    width: 1.8rem;
   }
 
   .menuButton span:last-child {
-    top: 26px;
-    width: 18px;
+    top: 1.65rem;
+    width: 1.15rem;
+  }
+
+  .menuButton:hover span,
+  .menuButton:focus-visible span {
+    background: var(--gold);
   }
 
   .menuButtonOpen span:first-child,
   .menuButtonOpen span:last-child {
-    top: 21px;
-    width: 27px;
+    top: 1.35rem;
+    width: 1.75rem;
   }
 
   .menuButtonOpen span:first-child {
@@ -351,46 +460,82 @@
 
   .navigation {
     position: fixed;
-    inset: 76px 0 0;
+    z-index: 2;
+    inset: 0;
     display: flex;
     visibility: hidden;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 2.5rem;
-    padding: 3.5rem max(1.25rem, calc((100vw - 1480px) / 2));
+    min-width: 0;
+    min-height: 100dvh;
+    padding: 7rem max(1.25rem, calc((100vw - 70rem) / 2)) 2rem;
+    overflow-x: hidden;
     overflow-y: auto;
-    background: var(--paper);
+    flex-direction: column;
+    color: var(--navy);
+    background: #f5f1e8;
     opacity: 0;
-    transform: translateY(-12px);
+    pointer-events: none;
+    transform: translateY(-1rem) scale(0.985);
+    transform-origin: top center;
     transition:
-      visibility 300ms ease,
-      opacity 300ms ease,
-      transform 300ms ease;
+      visibility 420ms ease,
+      opacity 360ms ease,
+      transform 420ms var(--ease-premium);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  :global(html[data-theme='dark']) .navigation {
+    background: #08131f;
   }
 
   .navigationOpen {
     visibility: visible;
     opacity: 1;
-    transform: translateY(0);
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
   }
 
-  .utility { width: 100%; flex-wrap: wrap; }
-  .cvLink span { display: inline; }
-
   .links {
+    display: flex;
+    width: min(100%, 50rem);
     align-items: stretch;
     flex-direction: column;
     gap: 0;
+    justify-content: flex-start;
+    white-space: normal;
   }
 
+  .links li {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 320ms ease,
+      transform 420ms var(--ease-premium);
+  }
+
+  .navigationOpen .links li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .navigationOpen .links li:nth-child(1) { transition-delay: 70ms; }
+  .navigationOpen .links li:nth-child(2) { transition-delay: 110ms; }
+  .navigationOpen .links li:nth-child(3) { transition-delay: 150ms; }
+  .navigationOpen .links li:nth-child(4) { transition-delay: 190ms; }
+  .navigationOpen .links li:nth-child(5) { transition-delay: 230ms; }
+
   .links a {
-    gap: 0.85rem;
-    padding-block: 1.35rem;
+    gap: 1rem;
+    width: 100%;
+    padding-block: clamp(0.9rem, 2.2vh, 1.4rem);
     border-bottom: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(1.25rem, 7vw, 2rem);
-    font-weight: 400;
-    letter-spacing: 0.08em;
+    font: 400 clamp(1.65rem, 5vw, 3rem)/1.1 var(--font-serif);
+    letter-spacing: 0.045em;
+  }
+
+  :global(html[dir='rtl']) .links a {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
   }
 
   .links a::after {
@@ -398,63 +543,147 @@
   }
 
   .linkNumber {
-    min-width: 2.2rem;
+    min-width: 2.25rem;
     font-size: 0.68rem;
   }
 
   .linkDash {
     display: block;
-    width: 28px;
+    width: 2rem;
+  }
+
+  .utility {
+    display: flex;
+    width: min(100%, 50rem);
+    margin-top: 1.75rem;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: flex-start;
   }
 
   .cvLink {
-    align-self: flex-start;
-    padding: 1rem 1.25rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+
+  .mobileFooter {
+    display: grid;
+    width: min(100%, 50rem);
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+    gap: 1.25rem;
+  }
+
+  .mobileSocials {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .mobileSocials a {
+    position: relative;
+    padding-block: 0.35rem;
+    color: var(--navy);
+    font: 600 0.62rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .mobileSocials a::after {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+    content: '';
+    transform: scaleX(0);
+    transition: transform 260ms ease;
+  }
+
+  .mobileSocials a:hover::after,
+  .mobileSocials a:focus-visible::after {
+    transform: scaleX(1);
   }
 
   .menuNote {
     display: flex;
-    margin-top: auto;
-    padding-top: 1.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
     justify-content: space-between;
     color: color-mix(in srgb, var(--navy) 58%, transparent);
-    font-family: 'Courier New', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
+    font: 400 0.56rem/1.5 var(--font-mono);
+    letter-spacing: 0.11em;
     text-transform: uppercase;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 47.9375rem) {
   .navbar {
     width: calc(100% - 2rem);
   }
 
+  .navigation {
+    padding: 6.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .links a {
+    gap: 0.8rem;
+    padding-block: clamp(0.8rem, 1.8vh, 1.15rem);
+    font-size: clamp(1.35rem, 7vw, 2.2rem);
+  }
+
+  .utility {
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .mobileFooter {
+    margin-top: clamp(1.5rem, 4vh, 3rem);
+  }
+}
+
+@media (max-width: 30rem) {
   .divider {
-    height: 25px;
-    margin-inline: 0.75rem;
+    height: 1.5rem;
+    margin-inline: 0.7rem;
   }
 
   .brandName {
-    font-size: 0.63rem;
-    letter-spacing: 0.13em;
+    max-width: 9.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+
+  .monogram {
+    width: 2.25rem;
+  }
+
+  .links a {
+    font-size: clamp(1.25rem, 6.8vw, 1.85rem);
   }
 
   .menuNote {
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.45rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .header,
+  .brand,
+  .links a,
   .links a::after,
   .linkDash,
   .cvLink,
+  .cvLink svg,
+  .iconToggle,
+  .languageToggle,
+  .themeIcon,
   .menuButton span,
-  .navigation {
+  .navigation,
+  .navigation .links li {
+    animation: none;
     transition: none;
   }
 }
