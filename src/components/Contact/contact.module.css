@@ -2,13 +2,13 @@
   position: relative;
   overflow: hidden;
   padding: 200px 32px;
-  color: #0b1f3a;
-  background-color: #f5f1e8;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
   background-image:
-    linear-gradient(rgba(11, 31, 58, 0.026) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 31, 58, 0.026) 1px, transparent 1px),
-    linear-gradient(rgba(189, 148, 88, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(189, 148, 88, 0.035) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--color-accent) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 4%, transparent) 1px, transparent 1px);
   background-position: center;
   background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
 }
@@ -22,18 +22,18 @@
 
 .contact::before {
   top: 94px;
-  right: max(32px, calc((100vw - 1400px) / 2));
-  left: max(32px, calc((100vw - 1400px) / 2));
+  inset-inline-end: max(32px, calc((100vw - 1400px) / 2));
+  inset-inline-start: max(32px, calc((100vw - 1400px) / 2));
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(189, 148, 88, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent);
 }
 
 .contact::after {
   top: 94px;
   bottom: 94px;
-  left: 50%;
+  inset-inline-start: 50%;
   width: 1px;
-  background: rgba(11, 31, 58, 0.045);
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
 }
 
 .inner {
@@ -52,19 +52,19 @@
 .coordinateTop,
 .coordinateSide {
   position: absolute;
-  color: rgba(11, 31, 58, 0.32);
+  color: color-mix(in srgb, var(--color-primary) 32%, transparent);
   font: 500 0.48rem/1 'Courier New', monospace;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.coordinateTop { top: 72px; left: max(32px, calc((100vw - 1400px) / 2)); }
-.coordinateSide { right: 17px; top: 48%; writing-mode: vertical-rl; }
+.coordinateTop { top: 72px; inset-inline-start: max(32px, calc((100vw - 1400px) / 2)); }
+.coordinateSide { inset-inline-end: 17px; top: 48%; writing-mode: vertical-rl; }
 
 .crossMark {
   position: absolute;
   top: 88px;
-  right: max(28px, calc((100vw - 1410px) / 2));
+  inset-inline-end: max(28px, calc((100vw - 1410px) / 2));
   width: 13px;
   height: 13px;
 }
@@ -72,18 +72,18 @@
 .crossMark::before,
 .crossMark::after {
   position: absolute;
-  background: #bd9458;
+  background: var(--color-accent);
   content: '';
 }
 
 .crossMark::before { top: 6px; width: 13px; height: 1px; }
-.crossMark::after { left: 6px; width: 1px; height: 13px; }
+.crossMark::after { inset-inline-start: 6px; width: 1px; height: 13px; }
 
 .sectionNumber {
   position: absolute;
-  right: -0.04em;
+  inset-inline-end: -0.04em;
   bottom: 8%;
-  color: rgba(11, 31, 58, 0.025);
+  color: color-mix(in srgb, var(--color-primary) 3%, transparent);
   font: 400 clamp(15rem, 32vw, 34rem)/0.7 Georgia, 'Times New Roman', serif;
   letter-spacing: -0.12em;
 }
@@ -103,7 +103,7 @@
 .visible .heading { opacity: 1; transform: none; }
 
 .label {
-  color: #8b6a3c;
+  color: var(--color-accent-strong);
   font: 700 0.6rem/1 'Courier New', monospace;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -116,12 +116,12 @@
 }
 
 .heading h2 em,
-.closing em { color: #8b6a3c; font-weight: 400; }
+.closing em { color: var(--color-accent-strong); font-weight: 400; }
 
 .goldDivider {
   width: 0;
   height: 1px;
-  background: #bd9458;
+  background: var(--color-accent);
   transition: width 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -130,7 +130,7 @@
 .heading p {
   max-width: 630px;
   margin: 34px 0 0;
-  color: rgba(11, 31, 58, 0.68);
+  color: color-mix(in srgb, var(--color-primary) 68%, transparent);
   font-size: 0.88rem;
   line-height: 1.9;
 }
@@ -147,11 +147,11 @@
   display: flex;
   justify-content: space-between;
   padding-bottom: 20px;
-  color: rgba(11, 31, 58, 0.48);
+  color: color-mix(in srgb, var(--color-primary) 48%, transparent);
   font: 600 0.5rem/1 'Courier New', monospace;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(189, 148, 88, 0.6);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
 }
 
 .specification,
@@ -178,12 +178,12 @@
 
 .detailIndex {
   grid-row: 1 / 3;
-  color: rgba(139, 106, 60, 0.72);
+  color: color-mix(in srgb, var(--color-accent) 72%, transparent);
   font: 500 0.48rem/1 'Courier New', monospace;
 }
 
 .detailLabel {
-  color: rgba(11, 31, 58, 0.5);
+  color: color-mix(in srgb, var(--color-primary) 50%, transparent);
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -197,24 +197,24 @@
 
 .detailLine {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 1px;
-  background: rgba(11, 31, 58, 0.16);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
 }
 
 .detailLine::after {
   display: block;
   width: 0;
   height: 1px;
-  background: #bd9458;
+  background: var(--color-accent);
   content: '';
   transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 a.detail:hover,
-a.detail:focus-visible { padding-left: 8px; }
+a.detail:focus-visible { padding-inline-start: 8px; }
 a.detail:hover .detailLine::after,
 a.detail:focus-visible .detailLine::after { width: 100%; }
 
@@ -235,7 +235,7 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
 .visible .field {
   opacity: 1;
   transform: none;
-  transition: opacity 600ms calc(480ms + var(--field-delay)) ease, transform 600ms calc(480ms + var(--field-delay)) ease;
+  transition: opacity 600ms calc(480ms + var(--field-index) * 70ms) ease, transform 600ms calc(480ms + var(--field-index) * 70ms) ease;
 }
 
 .fullWidth { grid-column: 1 / -1; }
@@ -246,11 +246,11 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
   width: 100%;
   min-height: 60px;
   padding: 22px 0 8px;
-  color: #0b1f3a;
+  color: var(--color-primary);
   font: 400 1rem/1.4 Arial, Helvetica, sans-serif;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(11, 31, 58, 0.28);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
   border-radius: 0;
   outline: 0;
   transition: border-color 280ms ease;
@@ -258,13 +258,13 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
 
 .field textarea { min-height: 130px; resize: vertical; }
 .field select { cursor: pointer; color-scheme: dark; }
-.field select option { color: #0b1f3a; background: #f5f1e8; }
+.field select option { color: var(--color-primary); background: var(--color-bg); }
 
 .field label {
   position: absolute;
   top: 24px;
-  left: 0;
-  color: rgba(11, 31, 58, 0.58);
+  inset-inline-start: 0;
+  color: color-mix(in srgb, var(--color-primary) 58%, transparent);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   pointer-events: none;
@@ -275,7 +275,7 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
 
 .field input:focus,
 .field textarea:focus,
-.field select:focus { border-color: #bd9458; }
+.field select:focus { border-color: var(--color-accent); }
 
 .field input:focus + label,
 .field input:not(:placeholder-shown) + label,
@@ -283,7 +283,7 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
 .field textarea:not(:placeholder-shown) + label,
 .selectField label {
   top: 2px;
-  color: #8b6a3c;
+  color: var(--color-accent-strong);
   transform: scale(0.76);
 }
 
@@ -297,10 +297,10 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
   min-width: 230px;
   margin-top: 48px;
   padding: 19px 22px;
-  color: #8b6a3c;
+  color: var(--color-accent-strong);
   cursor: pointer;
   background: transparent;
-  border: 1px solid #bd9458;
+  border: 1px solid var(--color-accent);
   border-radius: 0;
   font-size: 0.58rem;
   font-weight: 700;
@@ -311,7 +311,7 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
 
 .submit span:last-child { font-size: 1rem; transition: transform 300ms ease; }
 .submit:hover,
-.submit:focus-visible { color: #0b1f3a; background: #bd9458; }
+.submit:focus-visible { color: var(--color-primary); background: var(--color-accent); }
 .submit:hover span:last-child,
 .submit:focus-visible span:last-child { transform: translate(3px, -3px); }
 
@@ -338,10 +338,10 @@ a.detail:focus-visible .detailLine::after { width: 100%; }
 
 @media (max-width: 620px) {
   .contact { padding: 120px 24px; }
-  .contact::before { top: 60px; right: 24px; left: 24px; }
-  .coordinateTop { top: 43px; left: 24px; }
+  .contact::before { top: 60px; inset-inline-end: 24px; inset-inline-start: 24px; }
+  .coordinateTop { top: 43px; inset-inline-start: 24px; }
   .coordinateSide { display: none; }
-  .crossMark { top: 54px; right: 20px; }
+  .crossMark { top: 54px; inset-inline-end: 20px; }
   .heading { margin-bottom: 90px; }
   .heading h2 { margin-block: 30px 38px; font-size: clamp(2.7rem, 11vw, 4rem); }
   .heading p { font-size: 0.82rem; }

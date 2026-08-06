@@ -198,7 +198,6 @@
   }
 
   .sketch {
-    top: auto;
     right: -24%;
     bottom: 3%;
     width: 120vw;
@@ -271,5 +270,132 @@
 @media (prefers-reduced-motion: reduce) {
   .scrollCue i::after {
     animation: none;
+  }
+}
+
+/* Preserve the original Hero composition while adapting its palette to dark mode. */
+:global(html[data-theme='dark']) .hero {
+  color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+:global(html[data-theme='dark']) .sketch {
+  opacity: 0.58;
+  filter: invert(1) contrast(1.88) saturate(0.5);
+  mix-blend-mode: screen;
+}
+
+:global(html[data-theme='dark']) .paperOverlay {
+  background:
+    linear-gradient(90deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 98%, transparent) 25%, color-mix(in srgb, var(--color-bg) 62%, transparent) 51%, color-mix(in srgb, var(--color-bg) 6%, transparent) 78%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 62%, transparent), transparent 28%);
+}
+
+:global(html[data-theme='dark']) .paperOverlay::after {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 4%, transparent) 1px, transparent 1px);
+}
+
+:global(html[data-theme='dark']) .kicker,
+:global(html[data-theme='dark']) .textAction:hover,
+:global(html[data-theme='dark']) .textAction:focus-visible {
+  color: var(--color-accent-strong);
+}
+
+:global(html[data-theme='dark']) .kicker i,
+:global(html[data-theme='dark']) .scrollCue i::after {
+  background: var(--color-accent);
+}
+
+:global(html[data-theme='dark']) .kicker span:last-child,
+:global(html[data-theme='dark']) .drawingMeta,
+:global(html[data-theme='dark']) .scrollCue {
+  color: color-mix(in srgb, var(--color-primary) 58%, transparent);
+}
+
+:global(html[data-theme='dark']) .hero h1,
+:global(html[data-theme='dark']) .textAction {
+  color: var(--color-primary);
+}
+
+:global(html[data-theme='dark']) .hero h1 span {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--color-primary) 74%, transparent);
+}
+
+:global(html[data-theme='dark']) .summary {
+  color: color-mix(in srgb, var(--color-primary) 76%, transparent);
+}
+
+:global(html[data-theme='dark']) .primaryAction {
+  color: #0b1f3a;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+:global(html[data-theme='dark']) .primaryAction:hover,
+:global(html[data-theme='dark']) .primaryAction:focus-visible {
+  color: var(--color-primary);
+}
+
+:global(html[data-theme='dark']) .textAction {
+  border-bottom-color: color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+
+:global(html[data-theme='dark']) .textAction:hover,
+:global(html[data-theme='dark']) .textAction:focus-visible {
+  border-color: var(--color-accent);
+}
+
+:global(html[data-theme='dark']) .scrollCue i {
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+@media (max-width: 900px) {
+  :global(html[data-theme='dark']) .paperOverlay {
+    background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 94%, transparent) 48%, color-mix(in srgb, var(--color-bg) 18%, transparent) 78%);
+  }
+}
+
+/* Mirror only the architectural drawing and its veil in Arabic. */
+:global(html[dir='rtl']) .sketch {
+  right: auto;
+  left: -3%;
+  transform: translateY(-47%) scaleX(-1);
+}
+
+:global(html[dir='rtl']) .paperOverlay {
+  background:
+    linear-gradient(270deg, #f5f1e8 0%, rgba(245, 241, 232, 0.98) 25%, rgba(245, 241, 232, 0.62) 51%, rgba(245, 241, 232, 0.06) 78%),
+    linear-gradient(0deg, rgba(245, 241, 232, 0.62), transparent 28%);
+}
+
+:global(html[dir='rtl']) .paperOverlay::after {
+  mask-image: linear-gradient(270deg, black, transparent 68%);
+}
+
+:global(html[dir='rtl'][data-theme='dark']) .paperOverlay {
+  background:
+    linear-gradient(270deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 98%, transparent) 25%, color-mix(in srgb, var(--color-bg) 62%, transparent) 51%, color-mix(in srgb, var(--color-bg) 6%, transparent) 78%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 62%, transparent), transparent 28%);
+}
+
+@media (max-width: 900px) {
+  :global(html[dir='rtl']) .sketch {
+    right: auto;
+    left: -24%;
+    transform: scaleX(-1);
+  }
+
+  :global(html[dir='rtl']) .paperOverlay,
+  :global(html[dir='rtl'][data-theme='dark']) .paperOverlay {
+    background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 94%, transparent) 48%, color-mix(in srgb, var(--color-bg) 18%, transparent) 78%);
+  }
+}
+
+@media (max-width: 600px) {
+  :global(html[dir='rtl']) .sketch {
+    right: auto;
+    left: -43%;
   }
 }
