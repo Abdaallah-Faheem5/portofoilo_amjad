@@ -1,0 +1,281 @@
+{
+  "common": {
+    "loading": "Loading archive",
+    "viewProject": "View project",
+    "discoverMore": "Discover more",
+    "availableOnRequest": "Available on request",
+    "selectedDeliverables": "Selected deliverables",
+    "projectRecord": "Project record",
+    "verifyCertificate": "Verify certificate",
+    "documentedCredential": "Documented credential"
+  },
+  "profile": {
+    "name": "Amjad Hisham Yousuf",
+    "shortName": "Amjad Hisham",
+    "title": "Design & Engineering Manager",
+    "location": "Al Baha, Kingdom of Saudi Arabia",
+    "workingHours": "Sunday — Thursday / 09:00 — 18:00",
+    "availability": "Immediate",
+    "summary": "Architect and Design & Engineering Manager with extensive experience leading engineering teams, preparing technical proposals for government tenders, and overseeing the design and execution of urban infrastructure, buildings, and landscape projects.",
+    "philosophy": "Skilled in project management, tendering, design development, scheduling, and coordination with government authorities and consultants. Committed to delivering high-quality solutions that meet project objectives, timelines, and industry standards.",
+    "disciplines": ["Architect", "Project Management", "Tendering Specialist"]
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "brandHome": "Back to home",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "about": "About",
+    "projects": "Projects",
+    "services": "Services",
+    "recognition": "Recognition",
+    "contact": "Contact",
+    "downloadCv": "Download CV",
+    "practice": "Independent architectural practice",
+    "place": "Al Baha · Saudi Arabia",
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode",
+    "switchEnglish": "Switch language to English",
+    "switchArabic": "Switch language to Arabic"
+  },
+  "hero": {
+    "portfolio": "Portfolio / 2026",
+    "location": "Al Baha · Saudi Arabia",
+    "nameLineOne": "Amjad Hisham",
+    "nameLineTwo": "Yousuf.",
+    "summary": "Design & Engineering Manager specializing in architecture, project management, government tendering, and multidisciplinary project delivery.",
+    "projectsAction": "Selected projects",
+    "experienceAction": "Discover my experience",
+    "design": "Design / Engineering",
+    "meta": "Al Baha · 2026",
+    "scroll": "Scroll to survey",
+    "scrollLabel": "Scroll to projects",
+    "imageAlt": "Architectural perspective sketch of a contemporary two-storey villa"
+  },
+  "about": {
+    "label": "About",
+    "headingOne": "Managing design",
+    "headingTwo": "from first idea",
+    "headingAccent": "to final delivery.",
+    "portraitAlt": "Architect standing in a minimal concrete studio",
+    "statisticsLabel": "Professional profile statistics",
+    "statistics": [
+      { "value": "2020", "label": "Career Began" },
+      { "value": "3", "label": "Professional Roles" },
+      { "value": "10+", "label": "Technical Tools" },
+      { "value": "Now", "label": "Available" }
+    ]
+  },
+  "projects": {
+    "label": "Projects",
+    "headingOne": "Selected",
+    "headingAccent": "Architectural Works",
+    "intro": "A considered selection of residential, cultural, and hospitality work—each shaped by place, material, and the rituals of everyday life.",
+    "drawingNote": "Selected works / 2023—2026",
+    "scale": "Scale 1:100",
+    "items": {
+      "waleed-home": {
+        "title": "Waleed Home",
+        "category": "Residential Interior",
+        "location": "Saudi Arabia",
+        "year": "2023",
+        "area": "Private Residence",
+        "shortDescription": "A warm contemporary home shaped by rich timber, natural stone, and carefully layered light.",
+        "fullDescription": [
+          "Waleed Home brings the living, dining, and kitchen spaces together within a calm contemporary interior. Dark timber joinery anchors the open plan, while pale marble surfaces and soft textiles keep the shared spaces bright and welcoming.",
+          "A consistent material palette continues through the private rooms, dressing area, and bathroom. Integrated storage, concealed lighting, and precise ceiling details give every space a tailored character while maintaining a unified atmosphere throughout the home."
+        ],
+        "services": ["Interior Design", "Space Planning", "3D Visualization"],
+        "client": "Private Client",
+        "status": "Completed"
+      },
+      "the-fold": {
+        "title": "The Fold",
+        "category": "Cultural",
+        "location": "Aqaba, Jordan",
+        "year": "2025",
+        "area": "3,850 m²",
+        "shortDescription": "A coastal cultural pavilion where folded concrete frames sea, shade, and gathering.",
+        "fullDescription": [
+          "The Fold is conceived as one continuous civic roof: a shaded public landscape that turns toward the Red Sea. Its geometry creates spaces ranging from an open forum to intimate galleries and protected terraces.",
+          "Rather than compete with the horizon, the building edits it. Board-formed concrete and local stone carry the color of the coast, while water and shadow cool the public route through the building."
+        ],
+        "services": ["Architecture", "Cultural Planning", "Public Realm"],
+        "client": "Aqaba Cultural Foundation",
+        "status": "Completed"
+      },
+      "stone-and-light": {
+        "title": "Stone & Light",
+        "category": "Hospitality",
+        "location": "Wadi Musa, Jordan",
+        "year": "2025",
+        "area": "2,100 m²",
+        "shortDescription": "An intimate desert retreat carved between rose stone, shadow, and filtered daylight.",
+        "fullDescription": [
+          "Stone & Light is a small retreat embedded within the natural geology of Wadi Musa. Guest rooms occupy quiet chambers linked by narrow passages where controlled openings reveal the changing desert sky.",
+          "New interventions remain deliberately quiet beside the ancient stone. Lime plaster, dark bronze, and woven textiles provide a tactile counterpoint to the rock, creating an atmosphere of permanence without imitation."
+        ],
+        "services": ["Architecture", "Hospitality Interiors", "Art Direction"],
+        "client": "Wadi Hospitality Group",
+        "status": "In Development"
+      }
+    }
+  },
+  "services": {
+    "label": "Services",
+    "headingOne": "Architecture,",
+    "headingAccent": "Designed with Purpose.",
+    "intro": "Every commission is approached as a complete process—uniting strategy, design, technical clarity, and disciplined delivery around a purposeful outcome.",
+    "capabilities": "Capabilities",
+    "items": {
+      "design-management": {
+        "title": "Design & Engineering Management",
+        "subtitle": "Coordinating people, disciplines, and decisions into one clear design direction.",
+        "description": "Leadership across the complete design process—from defining priorities and allocating responsibilities to reviewing technical outputs and coordinating multidisciplinary teams, authorities, and consultants.",
+        "deliverables": ["Design Strategy", "Team Leadership", "Multidisciplinary Coordination", "Technical Reviews", "Authority Coordination"]
+      },
+      "architectural-design": {
+        "title": "Architectural Design",
+        "subtitle": "Purposeful spaces developed through proportion, material, and precise documentation.",
+        "description": "Architectural solutions shaped around client needs, site conditions, functionality, and long-term value—from the earliest spatial studies through coordinated working drawings.",
+        "deliverables": ["Concept Design", "Space Planning", "Façade Design", "Construction Drawings", "3D Visualization"]
+      },
+      "tendering": {
+        "title": "Tendering & Technical Proposals",
+        "subtitle": "Clear, compliant submissions prepared for complex government opportunities.",
+        "description": "Structured tender documentation that communicates methodology, resources, quality controls, and delivery strategy with the clarity required for government evaluation and prequalification.",
+        "deliverables": ["Technical Proposals", "Prequalification Documents", "Method Statements", "Work Plans", "Compliance Reviews"]
+      },
+      "urban-landscape": {
+        "title": "Urban & Landscape Design",
+        "subtitle": "Public environments that connect movement, climate, landscape, and daily life.",
+        "description": "Integrated design for parks, streets, landscapes, and urban infrastructure, balancing civic identity with operational performance, durability, and considered user experience.",
+        "deliverables": ["Urban Studies", "Landscape Concepts", "Parks & Streets", "Material Strategies", "Infrastructure Coordination"]
+      },
+      "project-delivery": {
+        "title": "Project Delivery & Supervision",
+        "subtitle": "Maintaining design intent, quality, and programme from site start to completion.",
+        "description": "Disciplined oversight of construction, scheduling, reporting, quality assurance, and maintenance operations to keep projects aligned with agreed objectives, standards, and timelines.",
+        "deliverables": ["Construction Supervision", "Project Scheduling", "Quality Assurance", "Progress Reporting", "Operations Follow-up"]
+      }
+    }
+  },
+  "certificates": {
+    "label": "Recognition",
+    "heading": "Certificates",
+    "headingAnd": "&",
+    "headingRest": "Professional Credentials",
+    "intro": "A record of continued study and professional standing—each credential reflecting a commitment to thoughtful practice, technical precision, and lifelong learning.",
+    "archive": "Professional archive / Amjad Yousuf",
+    "scale": "Scale — NTS",
+    "items": {
+      "architectural-engineering": { "title": "B.Sc. in Architectural Engineering", "issuer": "Yarmouk University", "date": "February 2021", "description": "A five-year architectural education grounded in design inquiry, technical resolution, and the cultural life of place." },
+      "autodesk-visualization": { "title": "3ds Max with V-Ray", "issuer": "Autodesk Authorized Training Center", "date": "October 2020", "description": "Advanced training in spatial modelling, material systems, lighting, and photoreal architectural visualization." },
+      "lumion-visualization": { "title": "Lumion Architectural Visualization", "issuer": "Design Zone Center", "date": "October 2019", "description": "Focused study in real-time visualization, atmosphere, landscape, and cinematic communication for architecture." },
+      "pmp-preparation": { "title": "Project Management Professional Preparation", "issuer": "Engineering Tracks", "date": "February 2025", "description": "Thirty-five contact hours in project leadership, delivery frameworks, risk, scope, and stakeholder alignment." },
+      "pmi-pmocp": { "title": "PMI® Project Management Office Certified Professional", "issuer": "Engineering Tracks", "date": "April 2025", "description": "Professional development in PMO strategy, governance, performance measurement, and organizational value." },
+      "saudi-council-engineers": { "title": "Professional Accreditation — Engineer", "issuer": "Saudi Council of Engineers", "date": "September 2023", "description": "Professional accreditation in architectural engineering, recognizing qualification and practice standards." }
+    }
+  },
+  "cv": {
+    "label": "04 / Professional Profile",
+    "headingOne": "Experience built across",
+    "headingAccent": "design and delivery.",
+    "download": "Download full CV",
+    "workExperience": "Work Experience",
+    "educationLabel": "A / Education",
+    "certificationsLabel": "B / Certifications",
+    "toolkitLabel": "C / Technical Toolkit",
+    "additionalLabel": "D / Additional",
+    "languages": "Languages",
+    "drivingLicence": "Driving Licence",
+    "yes": "Yes",
+    "availability": "Availability",
+    "birthYear": "Year of Birth",
+    "competenciesLabel": "Core Competencies",
+    "experience": [
+      { "period": "2023 — Present", "role": "Design & Engineering Manager", "company": "Naba Al-Taqa Contracting Company", "responsibilities": ["Manage the Design & Engineering Department and supervise the team.", "Prepare technical proposals and prequalification documents for government tenders.", "Develop method statements, work plans, and project schedules.", "Design landscape, parks, streets, and urban projects.", "Review drawings and coordinate between engineering disciplines, authorities, and consultants.", "Oversee project execution, quality compliance, maintenance, and operations projects."] },
+      { "period": "2021 — 2022", "role": "Architect", "company": "Arkan Engineering Office", "responsibilities": ["Prepared architectural and working drawings and designed building façades.", "Coordinated with structural, MEP, and other engineering disciplines.", "Followed up project execution and prepared project schedules."] },
+      { "period": "2020", "role": "Architectural Intern", "company": "Badr Engineering Office", "responsibilities": ["Participated in preparing architectural drawings.", "Reviewed shop drawings and technical documents.", "Assisted in site supervision and follow-up."] }
+    ],
+    "education": { "degree": "Bachelor Degree in Architecture", "institution": "Al-Zaytoonah University of Jordan", "year": "2021" },
+    "certifications": ["PMP® Certification Training", "Project Management Professional Training", "Lumion Certificate", "3ds Max Certificate", "AutoCAD Certificate"],
+    "tools": ["AutoCAD", "Revit", "Lumion", "3ds Max", "SketchUp", "Primavera P6", "Microsoft Project", "Microsoft Office", "Photoshop", "Adobe Acrobat"],
+    "languageValue": "Arabic — Native / English — Good",
+    "competencies": ["Project Management", "Design Management", "Technical Proposals", "Government Tendering & Prequalification", "Method Statements & Work Planning", "Urban & Landscape Design", "Architectural Design", "Scheduling & Time Management", "Authorities & Consultants Coordination", "Construction Supervision", "Quality Control & Assurance", "Contract & Document Management", "Team Leadership & Development", "Maintenance & Operations Follow-up"]
+  },
+  "contact": {
+    "label": "Contact",
+    "headingOne": "Let's Design",
+    "headingTwo": "Something",
+    "headingAccent": "Extraordinary.",
+    "intro": "Share the ambition, scale, and story behind your project. Together, we can shape an enduring response to place, purpose, and the way you live.",
+    "information": "Information schedule",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "workingHours": "Working hours",
+    "projectEnquiry": "Project enquiry",
+    "required": "Required fields *",
+    "name": "Name *",
+    "emailField": "Email *",
+    "phoneField": "Phone",
+    "projectType": "Project type *",
+    "selectDiscipline": "Select a discipline",
+    "budget": "Estimated budget *",
+    "selectRange": "Select a range",
+    "message": "Tell us about your project *",
+    "send": "Send enquiry",
+    "closing": "Every remarkable space begins with",
+    "closingAccent": "a conversation.",
+    "projectTypes": ["Architecture", "Interior Design", "Landscape & Urban Design", "Design Management", "Other"],
+    "budgets": ["Under SAR 250K", "SAR 250K — 750K", "SAR 750K — 2M", "SAR 2M+", "To be discussed"],
+    "notProvided": "Not provided"
+  },
+  "footer": {
+    "label": "Site footer",
+    "backHome": "Amjad Hisham — Back to home",
+    "quoteOne": "Architecture",
+    "quoteTwo": "is the dialogue",
+    "quoteThree": "between people",
+    "quoteFour": "and space.",
+    "navigation": "Navigation",
+    "professional": "Professional",
+    "social": "Social",
+    "certificates": "Certificates",
+    "rights": "© 2026 Amjad Hisham. All Rights Reserved.",
+    "precision": "Designed with precision. Built with passion.",
+    "backTop": "Back to Top",
+    "platforms": ["LinkedIn", "Instagram", "Behance", "Pinterest"]
+  },
+  "projectDetails": {
+    "allProjects": "All projects",
+    "narrative": "Project narrative",
+    "overviewOne": "Architecture shaped",
+    "overviewAccent": "by place and purpose.",
+    "scope": "Scope of work",
+    "information": "Project information",
+    "client": "Client",
+    "area": "Area",
+    "location": "Location",
+    "status": "Status",
+    "year": "Year",
+    "visualStudy": "Visual study",
+    "galleryOne": "Material, light",
+    "galleryAccent": "& atmosphere.",
+    "previous": "Previous project",
+    "next": "Next project",
+    "openImage": "Open {{title}} gallery image {{number}}",
+    "studyAlt": "{{title}} architectural study {{number}}",
+    "viewer": "Project image viewer",
+    "closeViewer": "Close image viewer",
+    "close": "Close",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "enlargedAlt": "{{title}} enlarged architectural study {{number}}",
+    "notFoundLabel": "404 / Project archive",
+    "notFoundTitle": "Project Not Found",
+    "notFoundText": "The drawing you are looking for is not part of the current archive.",
+    "backProjects": "Back to Projects"
+  }
+}

@@ -5,7 +5,7 @@
 }
 
 .card.isVisible {
-  animation: card-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) forwards;
+  animation: card-reveal 800ms var(--ease-premium) calc(var(--index) * 90ms) forwards;
 }
 
 .link {
@@ -16,14 +16,14 @@
 
 .visual {
   position: relative;
-  padding-left: 29px;
+  padding-inline-start: 29px;
 }
 
 .number {
   position: absolute;
   top: 2px;
-  left: 0;
-  color: #c6a664;
+  inset-inline-start: 0;
+  color: var(--color-accent);
   font: 600 0.56rem/1 'Courier New', monospace;
   letter-spacing: 0.2em;
   writing-mode: vertical-rl;
@@ -36,7 +36,7 @@
   height: 44px;
   margin-top: 12px;
   content: '';
-  background: rgba(198, 166, 100, 0.65);
+  background: color-mix(in srgb, var(--color-accent) 65%, transparent);
 }
 
 .imageWrap {
@@ -44,7 +44,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: 6px;
-  background: #d8d0c3;
+  background: var(--color-surface-soft);
 }
 
 .imageWrap img {
@@ -58,7 +58,7 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(13, 27, 42, 0.2);
+  background: color-mix(in srgb, var(--color-primary) 20%, transparent);
   opacity: 0;
   transition: opacity 350ms ease;
 }
@@ -66,7 +66,7 @@
 .goldFrame {
   position: absolute;
   inset: 14px;
-  border: 1px solid rgba(198, 166, 100, 0.9);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 90%, transparent);
   opacity: 0;
   transform: scale(0.96);
   transition: opacity 350ms ease, transform 350ms ease;
@@ -84,11 +84,11 @@
 
 .measureTop {
   top: 26px;
-  left: 26px;
+  inset-inline-start: 26px;
 }
 
 .measureSide {
-  right: 24px;
+  inset-inline-end: 24px;
   bottom: 27px;
   writing-mode: vertical-rl;
 }
@@ -99,7 +99,7 @@
 }
 
 .category {
-  color: #9a7b3f;
+  color: var(--color-accent-strong);
   font-size: 0.55rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -108,7 +108,7 @@
 
 .content h3 {
   margin: 11px 0 16px;
-  color: #0d1b2a;
+  color: var(--color-primary);
   font: 400 clamp(1.65rem, 2.25vw, 2.35rem)/1.05 Georgia, 'Times New Roman', serif;
   letter-spacing: -0.035em;
 }
@@ -117,15 +117,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 15px;
-  color: rgba(47, 47, 47, 0.58);
+  color: color-mix(in srgb, var(--color-primary) 58%, transparent);
   font-size: 0.55rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 .meta span:not(:last-child)::after {
-  margin-left: 15px;
-  color: #c6a664;
+  margin-inline-start: 15px;
+  color: var(--color-accent);
   content: '/';
 }
 
@@ -135,16 +135,16 @@
   align-items: center;
   margin-top: 24px;
   padding-bottom: 7px;
-  color: #0d1b2a;
+  color: var(--color-primary);
   font-size: 0.57rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(13, 27, 42, 0.24);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
 }
 
 .view b {
-  color: #c6a664;
+  color: var(--color-accent);
   font-size: 0.9rem;
   font-weight: 400;
   transition: transform 350ms ease;
